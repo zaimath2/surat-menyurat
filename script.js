@@ -1,3 +1,70 @@
+// Data akun default (tersimpan di localStorage)
+let adminAccount = JSON.parse(localStorage.getItem('esurat_admin')) || {
+  username: 'admin',
+  password: 'admin123'
+};
+
+// Cek status login saat halaman dibuka
+function checkAuth() {
+  const isLoggedIn = sessionStorage.getItem('esurat_logged_in') === 'true';
+  const loginScreen = document.getElementById('loginScreen');
+  const appContainer = document.getElementById('appContainer');
+
+  if (isLoggedIn) {
+    loginScreen.classList.add('hidden');
+    appContainer.classList.remove('hidden');
+    renderAll();
+  } else {
+    loginScreen.classList.remove('hidden');
+    appContainer.classList.add('hidden');
+  }
+}
+
+// Proses Login
+document.getElementById('formLogin').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const user = document.getElementById('loginUsername').value.trim();
+  const pass = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+
+  if (user === adminAccount.username && pass === adminAccount.password) {
+    sessionStorage.setItem('esurat_logged_in', 'true');
+    errEl.textContent = '';
+    this.reset();
+    checkAuth();
+  } else {
+    errEl.textContent = 'Username atau password salah!';
+  }
+});
+
+// Proses Logout
+function logout() {
+  if (confirm('Yakin ingin keluar dari aplikasi?')) {
+    sessionStorage.removeItem('esurat_logged_in');
+    checkAuth();
+  }
+}
+
+// Ganti Password
+document.getElementById('formPassword').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const oldPass = document.getElementById('oldPass').value;
+  const newPass = document.getElementById('newPass').value;
+
+  if (oldPass !== adminAccount.password) {
+    alert('Password lama tidak sesuai!');
+    return;
+  }
+  if (newPass.length < 4) {
+    alert('Password baru minimal 4 karakter.');
+    return;
+  }
+  adminAccount.password = newPass;
+  localStorage.setItem('esurat_admin', JSON.stringify(adminAccount));
+  this.reset();
+  alert('Password berhasil diperbarui!');
+});
+
 // Data awal dari localStorage
 let suratMasuk = JSON.parse(localStorage.getItem('esurat_masuk')) || [];
 let suratKeluar = JSON.parse(localStorage.getItem('esurat_keluar')) || [];
@@ -19,7 +86,6 @@ function showTab(tabName, btn) {
 
 // Render seluruh tampilan
 function renderAll() {
-  // Update Nama Sekolah di Sidebar & Form Settings
   document.getElementById('sidebarSchoolName').textContent = settings.nama;
   document.getElementById('setNama').value = settings.nama;
   document.getElementById('setAlamat').value = settings.alamat;
@@ -27,12 +93,10 @@ function renderAll() {
   document.getElementById('setKepsek').value = settings.kepsek;
   document.getElementById('setNip').value = settings.nip;
 
-  // Update Statistik Dashboard
   document.getElementById('statMasuk').textContent = suratMasuk.length;
   document.getElementById('statKeluar').textContent = suratKeluar.length;
   document.getElementById('statTotal').textContent = suratMasuk.length + suratKeluar.length;
 
-  // Render Tabel Surat Masuk
   const tbodyMasuk = document.getElementById('tbodyMasuk');
   tbodyMasuk.innerHTML = suratMasuk.length ? '' : '<tr><td colspan="6" style="text-align:center;color:#64748b;">Belum ada data surat masuk.</td></tr>';
   suratMasuk.forEach((item, index) => {
@@ -50,7 +114,6 @@ function renderAll() {
     `;
   });
 
-  // Render Tabel Surat Keluar
   const tbodyKeluar = document.getElementById('tbodyKeluar');
   tbodyKeluar.innerHTML = suratKeluar.length ? '' : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada data surat keluar.</td></tr>';
   suratKeluar.forEach((item, index) => {
@@ -160,5 +223,5 @@ function cetakSurat(index) {
   window.print();
 }
 
-// Inisialisasi saat halaman dimuat
-renderAll();
+// Jalankan pengecekan login saat pertama kali dimuat
+checkAuth();
