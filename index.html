@@ -8,148 +8,186 @@
 </head>
 <body>
 
-  <!-- Sidebar Navigasi -->
-  <aside class="sidebar">
-    <div class="brand">
-      <h2>e-Surat</h2>
-      <p id="sidebarSchoolName">SMAN Nusantara</p>
+  <!-- Halaman Login -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <h2>e-Surat Sekolah</h2>
+        <p>Silakan masuk untuk mengelola persuratan</p>
+      </div>
+      <form id="formLogin">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Masukkan username" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+        </div>
+        <p id="loginError" class="login-error"></p>
+        <button type="submit" class="btn-primary full-btn">Masuk</button>
+      </form>
+      <div class="login-hint">
+        <small>Default: <strong>admin</strong> / <strong>admin123</strong></small>
+      </div>
     </div>
-    <nav class="nav-menu">
-      <button class="nav-btn active" onclick="showTab('dashboard', this)">Dashboard</button>
-      <button class="nav-btn" onclick="showTab('masuk', this)">Surat Masuk</button>
-      <button class="nav-btn" onclick="showTab('keluar', this)">Surat Keluar</button>
-      <button class="nav-btn" onclick="showTab('pengaturan', this)">Pengaturan Sekolah</button>
-    </nav>
-    <div class="sidebar-footer">
-      <small>Data tersimpan otomatis di browser (localStorage)</small>
-    </div>
-  </aside>
+  </div>
 
-  <!-- Konten Utama -->
-  <main class="main-content">
-    
-    <!-- Tab: Dashboard -->
-    <section id="tab-dashboard" class="tab-section active">
-      <header class="page-header">
-        <h1>Dashboard Persuratan</h1>
-        <p>Ringkasan aktivitas surat masuk dan surat keluar sekolah.</p>
-      </header>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-label">Total Surat Masuk</span>
-          <strong class="stat-value" id="statMasuk">0</strong>
+  <!-- Aplikasi Utama (Sembunyi Sebelum Login) -->
+  <div id="appContainer" class="app-container hidden">
+    <!-- Sidebar Navigasi -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>e-Surat</h2>
+        <p id="sidebarSchoolName">SMAN Nusantara</p>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-btn active" onclick="showTab('dashboard', this)">Dashboard</button>
+        <button class="nav-btn" onclick="showTab('masuk', this)">Surat Masuk</button>
+        <button class="nav-btn" onclick="showTab('keluar', this)">Surat Keluar</button>
+        <button class="nav-btn" onclick="showTab('pengaturan', this)">Pengaturan Sekolah</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="logout()">Keluar (Logout)</button>
+        <small>Data tersimpan otomatis di browser</small>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="main-content">
+      
+      <!-- Tab: Dashboard -->
+      <section id="tab-dashboard" class="tab-section active">
+        <header class="page-header">
+          <h1>Dashboard Persuratan</h1>
+          <p>Ringkasan aktivitas surat masuk dan surat keluar sekolah.</p>
+        </header>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Surat Masuk</span>
+            <strong class="stat-value" id="statMasuk">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Surat Keluar</span>
+            <strong class="stat-value" id="statKeluar">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Keseluruhan</span>
+            <strong class="stat-value" id="statTotal">0</strong>
+          </div>
         </div>
-        <div class="stat-card">
-          <span class="stat-label">Total Surat Keluar</span>
-          <strong class="stat-value" id="statKeluar">0</strong>
+        <div class="card">
+          <h3>Panduan Cepat</h3>
+          <ul class="guide-list">
+            <li>Gunakan menu <strong>Surat Masuk</strong> untuk mencatat surat yang diterima beserta disposisinya.</li>
+            <li>Gunakan menu <strong>Surat Keluar</strong> untuk membuat surat resmi lengkap dengan fitur <strong>Cetak Kop Surat</strong>.</li>
+            <li>Atur nama, alamat, dan kontak sekolah di menu <strong>Pengaturan Sekolah</strong> agar otomatis muncul di kop surat.</li>
+          </ul>
         </div>
-        <div class="stat-card">
-          <span class="stat-label">Total Keseluruhan</span>
-          <strong class="stat-value" id="statTotal">0</strong>
+      </section>
+
+      <!-- Tab: Surat Masuk -->
+      <section id="tab-masuk" class="tab-section">
+        <header class="page-header">
+          <h1>Surat Masuk</h1>
+          <p>Catat dan kelola arsip surat masuk beserta disposisi.</p>
+        </header>
+        <div class="card">
+          <h3>Tambah Surat Masuk</h3>
+          <form id="formMasuk" class="form-grid">
+            <input type="text" id="inNomor" placeholder="Nomor Surat" required>
+            <input type="date" id="inTanggal" required>
+            <input type="text" id="inPengirim" placeholder="Pengirim / Instansi" required>
+            <input type="text" id="inPerihal" placeholder="Perihal Surat" required>
+            <input type="text" id="inDisposisi" placeholder="Disposisi (misal: Waka Kurikulum)">
+            <button type="submit" class="btn-primary">Simpan Surat Masuk</button>
+          </form>
         </div>
-      </div>
-      <div class="card">
-        <h3>Panduan Cepat</h3>
-        <ul class="guide-list">
-          <li>Gunakan menu <strong>Surat Masuk</strong> untuk mencatat surat yang diterima beserta disposisinya.</li>
-          <li>Gunakan menu <strong>Surat Keluar</strong> untuk membuat surat resmi lengkap dengan fitur <strong>Cetak Kop Surat</strong>.</li>
-          <li>Atur nama, alamat, dan kontak sekolah di menu <strong>Pengaturan Sekolah</strong> agar otomatis muncul di kop surat.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Tab: Surat Masuk -->
-    <section id="tab-masuk" class="tab-section">
-      <header class="page-header">
-        <h1>Surat Masuk</h1>
-        <p>Catat dan kelola arsip surat masuk beserta disposisi.</p>
-      </header>
-      <div class="card">
-        <h3>Tambah Surat Masuk</h3>
-        <form id="formMasuk" class="form-grid">
-          <input type="text" id="inNomor" placeholder="Nomor Surat" required>
-          <input type="date" id="inTanggal" required>
-          <input type="text" id="inPengirim" placeholder="Pengirim / Instansi" required>
-          <input type="text" id="inPerihal" placeholder="Perihal Surat" required>
-          <input type="text" id="inDisposisi" placeholder="Disposisi (misal: Waka Kurikulum)">
-          <button type="submit" class="btn-primary">Simpan Surat Masuk</button>
-        </form>
-      </div>
-      <div class="card">
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>No. Surat</th>
-                <th>Tanggal</th>
-                <th>Pengirim</th>
-                <th>Perihal</th>
-                <th>Disposisi</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyMasuk"></tbody>
-          </table>
+        <div class="card">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>No. Surat</th>
+                  <th>Tanggal</th>
+                  <th>Pengirim</th>
+                  <th>Perihal</th>
+                  <th>Disposisi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyMasuk"></tbody>
+            </table>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Tab: Surat Keluar -->
-    <section id="tab-keluar" class="tab-section">
-      <header class="page-header">
-        <h1>Surat Keluar</h1>
-        <p>Buat, arsipkan, dan cetak surat keluar resmi berkop sekolah.</p>
-      </header>
-      <div class="card">
-        <h3>Buat Surat Keluar</h3>
-        <form id="formKeluar" class="form-grid">
-          <input type="text" id="outNomor" placeholder="Nomor Surat" required>
-          <input type="date" id="outTanggal" required>
-          <input type="text" id="outTujuan" placeholder="Tujuan / Penerima" required>
-          <input type="text" id="outPerihal" placeholder="Perihal Surat" required>
-          <textarea id="outIsi" placeholder="Isi ringkas / paragraf surat..." rows="3" class="full-width" required></textarea>
-          <button type="submit" class="btn-primary">Simpan Surat Keluar</button>
-        </form>
-      </div>
-      <div class="card">
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>No. Surat</th>
-                <th>Tanggal</th>
-                <th>Tujuan</th>
-                <th>Perihal</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyKeluar"></tbody>
-          </table>
+      <!-- Tab: Surat Keluar -->
+      <section id="tab-keluar" class="tab-section">
+        <header class="page-header">
+          <h1>Surat Keluar</h1>
+          <p>Buat, arsipkan, dan cetak surat keluar resmi berkop sekolah.</p>
+        </header>
+        <div class="card">
+          <h3>Buat Surat Keluar</h3>
+          <form id="formKeluar" class="form-grid">
+            <input type="text" id="outNomor" placeholder="Nomor Surat" required>
+            <input type="date" id="outTanggal" required>
+            <input type="text" id="outTujuan" placeholder="Tujuan / Penerima" required>
+            <input type="text" id="outPerihal" placeholder="Perihal Surat" required>
+            <textarea id="outIsi" placeholder="Isi ringkas / paragraf surat..." rows="3" class="full-width" required></textarea>
+            <button type="submit" class="btn-primary">Simpan Surat Keluar</button>
+          </form>
         </div>
-      </div>
-    </section>
+        <div class="card">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>No. Surat</th>
+                  <th>Tanggal</th>
+                  <th>Tujuan</th>
+                  <th>Perihal</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyKeluar"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-    <!-- Tab: Pengaturan -->
-    <section id="tab-pengaturan" class="tab-section">
-      <header class="page-header">
-        <h1>Pengaturan Sekolah</h1>
-        <p>Data ini akan ditampilkan pada kop surat saat dicetak.</p>
-      </header>
-      <div class="card">
-        <form id="formSettings" class="form-grid">
-          <input type="text" id="setNama" placeholder="Nama Sekolah" required>
-          <input type="text" id="setAlamat" placeholder="Alamat Lengkap Sekolah" required>
-          <input type="text" id="setKontak" placeholder="No. Telp / Email / Website" required>
-          <input type="text" id="setKepsek" placeholder="Nama Kepala Sekolah" required>
-          <input type="text" id="setNip" placeholder="NIP Kepala Sekolah" required>
-          <button type="submit" class="btn-primary">Simpan Pengaturan</button>
-        </form>
-      </div>
-    </section>
+      <!-- Tab: Pengaturan -->
+      <section id="tab-pengaturan" class="tab-section">
+        <header class="page-header">
+          <h1>Pengaturan Sekolah</h1>
+          <p>Data ini akan ditampilkan pada kop surat saat dicetak.</p>
+        </header>
+        <div class="card">
+          <form id="formSettings" class="form-grid">
+            <input type="text" id="setNama" placeholder="Nama Sekolah" required>
+            <input type="text" id="setAlamat" placeholder="Alamat Lengkap Sekolah" required>
+            <input type="text" id="setKontak" placeholder="No. Telp / Email / Website" required>
+            <input type="text" id="setKepsek" placeholder="Nama Kepala Sekolah" required>
+            <input type="text" id="setNip" placeholder="NIP Kepala Sekolah" required>
+            <button type="submit" class="btn-primary">Simpan Pengaturan</button>
+          </form>
+        </div>
 
-  </main>
+        <div class="card">
+          <h3>Ganti Password Login</h3>
+          <form id="formPassword" class="form-grid">
+            <input type="password" id="oldPass" placeholder="Password Lama" required>
+            <input type="password" id="newPass" placeholder="Password Baru" required>
+            <button type="submit" class="btn-primary">Perbarui Password</button>
+          </form>
+        </div>
+      </section>
 
-  <!-- Area Cetak Khusus (Hanya Muncul Saat Print) -->
+    </main>
+  </div>
+
+  <!-- Area Cetak Khusus -->
   <div id="printArea" class="print-only"></div>
 
   <script src="script.js"></script>
