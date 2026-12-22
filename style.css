@@ -17,10 +17,90 @@
 }
 
 body {
-  display: flex;
   min-height: 100vh;
   background-color: #f4f8fd;
   color: var(--text);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Login Screen */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--white);
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 28px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-header h2 {
+  color: var(--primary-dark);
+  font-size: 1.6rem;
+}
+
+.login-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+}
+
+.full-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+.login-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  min-height: 18px;
+  text-align: center;
+}
+
+.login-hint {
+  text-align: center;
+  margin-top: 16px;
+  color: var(--text-muted);
+}
+
+/* App Container */
+.app-container {
+  display: flex;
+  min-height: 100vh;
 }
 
 /* Sidebar */
@@ -81,6 +161,25 @@ body {
   color: #bfdbfe;
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-logout {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-logout:hover {
+  background: rgba(220, 38, 38, 0.85);
+  border-color: transparent;
 }
 
 /* Main Content */
@@ -252,7 +351,7 @@ th {
 }
 
 @media print {
-  .sidebar, .main-content {
+  .login-screen, .app-container {
     display: none !important;
   }
   body {
@@ -300,7 +399,7 @@ th {
 }
 
 @media (max-width: 768px) {
-  body {
+  .app-container {
     flex-direction: column;
   }
   .sidebar {
